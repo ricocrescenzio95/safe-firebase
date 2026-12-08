@@ -32,7 +32,9 @@ public struct FirestoreServerTimestamp<DateType: FirestoreServerTimestampValue>:
 public protocol FirestoreTransformNumberValue {}
 extension Double: FirestoreTransformNumberValue {}
 extension Float: FirestoreTransformNumberValue {}
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
 extension Float16: FirestoreTransformNumberValue {}
+#endif
 extension Int: FirestoreTransformNumberValue {}
 extension Int8: FirestoreTransformNumberValue {}
 extension Int16: FirestoreTransformNumberValue {}
@@ -57,7 +59,9 @@ public struct FirestoreIncrement<Value: FirestoreTransformNumberValue>: Firestor
   
   public init(_ value: Double) where Value == Double { self.value = .double(value) }
   public init(_ value: Float) where Value == Float { self.value = .double(Double(value)) }
+  #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
   public init(_ value: Float16) where Value == Float16 { self.value = .double(Double(value)) }
+  #endif
   
   public init(_ value: Int) where Value == Int { self.value = .int64(Int64(value)) }
   public init(_ value: Int8) where Value == Int8 { self.value = .int64(Int64(value)) }
@@ -67,7 +71,9 @@ public struct FirestoreIncrement<Value: FirestoreTransformNumberValue>: Firestor
   
   public init(_ value: Double) where Value == Double? { self.value = .double(value) }
   public init(_ value: Float) where Value == Float? { self.value = .double(Double(value)) }
+  #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
   public init(_ value: Float16) where Value == Float16? { self.value = .double(Double(value)) }
+  #endif
   
   public init(_ value: Int) where Value == Int? { self.value = .int64(Int64(value)) }
   public init(_ value: Int8) where Value == Int8? { self.value = .int64(Int64(value)) }
@@ -95,7 +101,9 @@ public struct FirestoreMaximum<Value: FirestoreTransformNumberValue>: FirestoreT
   
   public init(_ value: Double) where Value == Double { self.value = .double(value) }
   public init(_ value: Float) where Value == Float { self.value = .double(Double(value)) }
+  #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
   public init(_ value: Float16) where Value == Float16 { self.value = .double(Double(value)) }
+  #endif
   
   public init(_ value: Int) where Value == Int { self.value = .int64(Int64(value)) }
   public init(_ value: Int8) where Value == Int8 { self.value = .int64(Int64(value)) }
@@ -105,7 +113,9 @@ public struct FirestoreMaximum<Value: FirestoreTransformNumberValue>: FirestoreT
   
   public init(_ value: Double) where Value == Double? { self.value = .double(value) }
   public init(_ value: Float) where Value == Float? { self.value = .double(Double(value)) }
+  #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
   public init(_ value: Float16) where Value == Float16? { self.value = .double(Double(value)) }
+  #endif
   
   public init(_ value: Int) where Value == Int? { self.value = .int64(Int64(value)) }
   public init(_ value: Int8) where Value == Int8? { self.value = .int64(Int64(value)) }
@@ -133,7 +143,9 @@ public struct FirestoreMinimum<Value: FirestoreTransformNumberValue>: FirestoreT
   
   public init(_ value: Double) where Value == Double { self.value = .double(value) }
   public init(_ value: Float) where Value == Float { self.value = .double(Double(value)) }
+  #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
   public init(_ value: Float16) where Value == Float16 { self.value = .double(Double(value)) }
+  #endif
   
   public init(_ value: Int) where Value == Int { self.value = .int64(Int64(value)) }
   public init(_ value: Int8) where Value == Int8 { self.value = .int64(Int64(value)) }
@@ -143,7 +155,9 @@ public struct FirestoreMinimum<Value: FirestoreTransformNumberValue>: FirestoreT
   
   public init(_ value: Double) where Value == Double? { self.value = .double(value) }
   public init(_ value: Float) where Value == Float? { self.value = .double(Double(value)) }
+  #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
   public init(_ value: Float16) where Value == Float16? { self.value = .double(Double(value)) }
+  #endif
   
   public init(_ value: Int) where Value == Int? { self.value = .int64(Int64(value)) }
   public init(_ value: Int8) where Value == Int8? { self.value = .int64(Int64(value)) }

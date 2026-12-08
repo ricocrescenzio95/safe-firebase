@@ -57,10 +57,12 @@ extension Float: FirestoreComparable, FirestoreModel, FirestoreEquatable {
   public typealias Schema = FirestoreSchema<Self>
   public var firestoreValue: Any { self }
 }
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
 extension Float16: FirestoreComparable, FirestoreModel, FirestoreEquatable {
   public typealias Schema = FirestoreSchema<Self>
   public var firestoreValue: Any { self }
 }
+#endif
 
 extension Date: FirestoreComparable, FirestoreModel, FirestoreEquatable {
   public typealias Schema = FirestoreSchema<Self>

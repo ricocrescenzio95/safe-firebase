@@ -57,21 +57,28 @@ struct FirestoreModelTests {
     let int16: Int16 = 32_000
     let int32: Int32 = 2_000_000_000
     let float: Float = 1.25
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
     let float16: Float16 = 2.5
+    #endif
 
     #expect(int8.firestoreValue as? Int8 == int8)
     #expect(int16.firestoreValue as? Int16 == int16)
     #expect(int32.firestoreValue as? Int32 == int32)
     #expect(float.firestoreValue as? Float == float)
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
     #expect(float16.firestoreValue as? Float16 == float16)
+    #endif
 
     assertFirestoreComparable(int8)
     assertFirestoreComparable(int16)
     assertFirestoreComparable(int32)
     assertFirestoreComparable(float)
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
     assertFirestoreComparable(float16)
+    #endif
   }
 
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
   @Test
   func firestoreEncoderAndDecoderRoundTripAllNumericTypes() throws {
     let original = AllFirestoreNumericTypes(
@@ -102,6 +109,7 @@ struct FirestoreModelTests {
     #expect(encoded["float"] != nil)
     #expect(encoded["float16"] != nil)
   }
+#endif
 
   @Test
   func macroGeneratedFirestoreModelBuildsRecursiveMapAndExcludesProperties() {

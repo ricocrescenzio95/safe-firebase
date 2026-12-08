@@ -109,6 +109,7 @@ public struct PublicAccessModel {
   public var publicValue: String
 }
 
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
 @FirestoreModel
 struct AllFirestoreNumericTypes: Equatable {
   var integer: Int
@@ -120,3 +121,4 @@ struct AllFirestoreNumericTypes: Equatable {
   var float: Float
   var float16: Float16
 }
+#endif
